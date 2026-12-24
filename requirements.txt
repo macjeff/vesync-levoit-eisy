@@ -1,0 +1,3 @@
+udi_interface>=3.4.7
+pyvesync==3.5.0
+certifi

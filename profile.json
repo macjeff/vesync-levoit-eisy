@@ -1,0 +1,872 @@
+{
+  "editors": [
+    {
+      "id": "vs_bool",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "False",
+            "1": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_online",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "Offline",
+            "1": "Online"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_waterlow",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "Water OK",
+            "1": "Water Low"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_humhigh",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "Normal",
+            "1": "High"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_reached",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "Not Reached",
+            "1": "Reached"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_drying",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "Not Drying",
+            "1": "Drying"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_pwr",
+      "ranges": [
+        {
+          "uom": "78",
+          "subset": "0,100"
+        }
+      ]
+    },
+    {
+      "id": "vs_onoff",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Off",
+            "1": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_open",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Closed",
+            "1": "Open"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_pmode",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "Auto",
+            "1": "Manual",
+            "2": "Sleep"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_hmode",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3",
+          "names": {
+            "0": "Auto",
+            "1": "Sleep",
+            "2": "Humidity",
+            "3": "Manual"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_aq",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "1,2,3,4",
+          "names": {
+            "1": "Excellent",
+            "2": "Good",
+            "3": "Moderate",
+            "4": "Poor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_pref",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "Default",
+            "1": "Efficient",
+            "2": "Quiet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_fan",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "1,2,3,4",
+          "names": {
+            "1": "Level 1",
+            "2": "Level 2",
+            "3": "Level 3",
+            "4": "Level 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_mist",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "1,2,3,4,5,6,7,8,9",
+          "names": {
+            "1": "Level 1",
+            "2": "Level 2",
+            "3": "Level 3",
+            "4": "Level 4",
+            "5": "Level 5",
+            "6": "Level 6",
+            "7": "Level 7",
+            "8": "Level 8",
+            "9": "Level 9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_pct",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "vs_rh",
+      "ranges": [
+        {
+          "uom": "22",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "vs_target",
+      "ranges": [
+        {
+          "uom": "22",
+          "min": 30,
+          "max": 80,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "vs_setpt",
+      "ranges": [
+        {
+          "uom": "22",
+          "min": 30,
+          "max": 60,
+          "step": 5,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "vs_yesno",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "No",
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_hold",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Not On Hold",
+            "1": "On Hold"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vs_pm",
+      "ranges": [
+        {
+          "uom": "122",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "vs_hours",
+      "ranges": [
+        {
+          "uom": "20",
+          "min": -1,
+          "max": 8760,
+          "step": 0.1,
+          "prec": 1
+        }
+      ]
+    },
+    {
+      "id": "vs_mins",
+      "ranges": [
+        {
+          "uom": "45",
+          "min": 0,
+          "max": 10000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "vs_raw",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "linkdefs": [],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "VeSync",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DISCOVER",
+            "name": "Discover",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "vspurifier",
+      "name": "VeSync Air Cleaner",
+      "icon": "Output",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Power",
+          "editor": "vs_pwr"
+        },
+        {
+          "id": "GV2",
+          "name": "Online",
+          "editor": "vs_online"
+        },
+        {
+          "id": "MODE",
+          "name": "Mode",
+          "editor": "vs_pmode"
+        },
+        {
+          "id": "GV9",
+          "name": "Fan Level",
+          "editor": "vs_fan"
+        },
+        {
+          "id": "GV6",
+          "name": "Filter Life",
+          "editor": "vs_pct"
+        },
+        {
+          "id": "PM25",
+          "name": "PM2.5",
+          "editor": "vs_pm"
+        },
+        {
+          "id": "GV5",
+          "name": "Air Quality",
+          "editor": "vs_aq"
+        },
+        {
+          "id": "GV10",
+          "name": "Child Lock",
+          "editor": "vs_onoff"
+        },
+        {
+          "id": "GV11",
+          "name": "Display",
+          "editor": "vs_onoff"
+        },
+        {
+          "id": "GV3",
+          "name": "Filter Cover",
+          "editor": "vs_open"
+        },
+        {
+          "id": "GV12",
+          "name": "Light Detection",
+          "editor": "vs_onoff"
+        },
+        {
+          "id": "GV13",
+          "name": "Auto Preference",
+          "editor": "vs_pref"
+        },
+        {
+          "id": "GV14",
+          "name": "Auto Room Size",
+          "editor": "vs_raw"
+        },
+        {
+          "id": "GV15",
+          "name": "Hours Since Update",
+          "editor": "vs_hours"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DON",
+            "name": "On",
+            "native": "true"
+          },
+          {
+            "id": "DOF",
+            "name": "Off",
+            "native": "true"
+          },
+          {
+            "id": "MODE",
+            "name": "Set Mode",
+            "native": "false",
+            "format": "/mode/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Mode",
+                "editor": "vs_pmode",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "FAN",
+            "name": "Set Fan Level",
+            "native": "false",
+            "format": "/level/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Level",
+                "editor": "vs_fan",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "DISPCMD",
+            "name": "Set Display",
+            "native": "false",
+            "format": "/state/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Display",
+                "editor": "vs_onoff",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "LOCKCMD",
+            "name": "Set Child Lock",
+            "native": "false",
+            "format": "/state/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Child Lock",
+                "editor": "vs_onoff",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "LIGHTCMD",
+            "name": "Set Light Detection",
+            "native": "false",
+            "format": "/state/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Light Detection",
+                "editor": "vs_onoff",
+                "optional": false
+              }
+            ]
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "vshumid",
+      "name": "VeSync Humidifier",
+      "icon": "Output",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Power",
+          "editor": "vs_pwr"
+        },
+        {
+          "id": "GV2",
+          "name": "Online",
+          "editor": "vs_online"
+        },
+        {
+          "id": "MODE",
+          "name": "Mode",
+          "editor": "vs_hmode"
+        },
+        {
+          "id": "GV16",
+          "name": "Mist Level",
+          "editor": "vs_mist"
+        },
+        {
+          "id": "GV17",
+          "name": "Target Humidity",
+          "editor": "vs_target"
+        },
+        {
+          "id": "CLIHUM",
+          "name": "Current Humidity",
+          "editor": "vs_rh"
+        },
+        {
+          "id": "GV1",
+          "name": "Water Low",
+          "editor": "vs_waterlow"
+        },
+        {
+          "id": "GV8",
+          "name": "Tank Lifted",
+          "editor": "vs_open"
+        },
+        {
+          "id": "GV18",
+          "name": "Humidity High",
+          "editor": "vs_humhigh"
+        },
+        {
+          "id": "GV19",
+          "name": "Auto Stop",
+          "editor": "vs_onoff"
+        },
+        {
+          "id": "GV20",
+          "name": "Auto Stop Target Reached",
+          "editor": "vs_reached"
+        },
+        {
+          "id": "GV7",
+          "name": "Drying Mode Running",
+          "editor": "vs_drying"
+        },
+        {
+          "id": "GV21",
+          "name": "Drying Minutes Left",
+          "editor": "vs_mins"
+        },
+        {
+          "id": "GV10",
+          "name": "Child Lock",
+          "editor": "vs_onoff"
+        },
+        {
+          "id": "GV11",
+          "name": "Display",
+          "editor": "vs_onoff"
+        },
+        {
+          "id": "GV6",
+          "name": "Filter Life",
+          "editor": "vs_pct"
+        },
+        {
+          "id": "GV15",
+          "name": "Hours Since Update",
+          "editor": "vs_hours"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DON",
+            "name": "On",
+            "native": "true"
+          },
+          {
+            "id": "DOF",
+            "name": "Off",
+            "native": "true"
+          },
+          {
+            "id": "MODE",
+            "name": "Set Mode",
+            "native": "false",
+            "format": "/mode/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Mode",
+                "editor": "vs_hmode",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "MIST",
+            "name": "Set Mist Level",
+            "native": "false",
+            "format": "/level/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Level",
+                "editor": "vs_mist",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "TARGETCMD",
+            "name": "Set Target Humidity",
+            "native": "false",
+            "format": "/target/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Humidity",
+                "editor": "vs_target",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "DISPCMD",
+            "name": "Set Display",
+            "native": "false",
+            "format": "/state/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Display",
+                "editor": "vs_onoff",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "LOCKCMD",
+            "name": "Set Child Lock",
+            "native": "false",
+            "format": "/state/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Child Lock",
+                "editor": "vs_onoff",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "STOPCMD",
+            "name": "Set Auto Stop",
+            "native": "false",
+            "format": "/state/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Auto Stop",
+                "editor": "vs_onoff",
+                "optional": false
+              }
+            ]
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "vsbasic",
+      "name": "VeSync Status Device",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Power",
+          "editor": "vs_pwr"
+        },
+        {
+          "id": "GV2",
+          "name": "Online",
+          "editor": "vs_online"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "vshumset",
+      "name": "VeSync Humidifier Settings",
+      "icon": "Output",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Keep Running",
+          "editor": "vs_onoff"
+        },
+        {
+          "id": "GV22",
+          "name": "Setpoint",
+          "editor": "vs_setpt"
+        },
+        {
+          "id": "GV23",
+          "name": "Mode To Keep",
+          "editor": "vs_hmode"
+        },
+        {
+          "id": "GV4",
+          "name": "Hold",
+          "editor": "vs_hold"
+        },
+        {
+          "id": "GV24",
+          "name": "Hold Minutes Left",
+          "editor": "vs_mins"
+        },
+        {
+          "id": "GV25",
+          "name": "Applies In Last Hour",
+          "editor": "vs_raw"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "SETPTCMD",
+            "name": "Set Setpoint",
+            "native": "false",
+            "format": "/setpoint/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Setpoint",
+                "editor": "vs_setpt",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "MODECMD",
+            "name": "Set Mode To Keep",
+            "native": "false",
+            "format": "/mode/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Mode",
+                "editor": "vs_hmode",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "KEEPCMD",
+            "name": "Set Keep Running",
+            "native": "false",
+            "format": "/keep/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Keep Running",
+                "editor": "vs_onoff",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "HOLDCMD",
+            "name": "Set Hold",
+            "native": "false",
+            "format": "/hold/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Hold",
+                "editor": "vs_hold",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "APPLY",
+            "name": "Apply To Humidifier",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ]
+}
