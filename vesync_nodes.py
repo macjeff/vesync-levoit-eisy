@@ -819,6 +819,16 @@ def _schema_gate(ctl):
     return False
 
 
+def _poll_ok(ctl):
+    # records the time of the last successful check, for monitoring tools
+    try:
+        import os as _os, time as _t
+        with open(_os.path.join(ctl.persist_dir, 'last_poll_ok'), 'w') as f:
+            f.write(str(int(_t.time())))
+    except Exception:
+        pass
+
+
 def poll(ctl, add_nodes=False):
     p = getattr(ctl, '_params', {}) or {}
     if not p.get('username') or not p.get('password'):
@@ -870,6 +880,8 @@ def poll(ctl, add_nodes=False):
         return False
     ctl._fails = 0
     ctl.poly.Notices.delete('vesync_error')
+    if items:
+        _poll_ok(ctl)
     classes = {'purifier': PurifierNode, 'humidifier': HumidNode, 'basic': BasicNode}
     for kind, cid, name, summary in items:
         if not cid:
