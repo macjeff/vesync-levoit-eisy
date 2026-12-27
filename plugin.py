@@ -21,7 +21,7 @@ class Controller(udi_interface.Node):
         # Synchronization for __start()'s wait-for-configDone gate (see __configDoneHandler).
         self.configDone = threading.Condition()
         self.configDoneAlready = False
-        self.poly.setCustomParamsDoc("## VeSync login\n\nRead first: this uses VeSync's unofficial cloud interface and can stop working at any time. Heating and cooking appliances are read-only.\n\nEnter these values and restart the plugin:\n\n- **username**: the email address of your VeSync account. A second account that your devices are shared to is safest.\n- **password**: that account's password.\n- **country**: your VeSync account country as a two-letter code, normally `US`.\n- **timezone**: your time zone name, for example `America/New_York`.\n- **ignore_models** (optional): model codes of devices you do not want as nodes, comma separated, for example `AG500-CS`. Nodes left over from an earlier version are removed at the next start.\n\nOn each device node the main status, the one the eisy shows as a dot or on/off state, is **Power**. **Online** is a separate item. The VeSync cloud reports a new power state with a delay, so after a command the node shows the new state at once and then confirms it a little later.\n\n**Humidifier Settings node:** holds the setpoint, mode, Keep Running and Hold choices for the humidifier. See the README.\n\n**Restart Plugin:** the VeSync controller node has a Restart Plugin command that restarts this plugin. Nothing is removed.\n\n**After a node reset:** when an update changes the node layout, the nodes are deleted at the first start and added again at the second start, and a message on this page says so. Nodes MAY have moved out of their folders: please check and refile if needed, and check any programs that use them.\n")
+        self.poly.setCustomParamsDoc("## VeSync login\n\nRead first: this uses VeSync's unofficial cloud interface and can stop working at any time. Heating and cooking appliances are read-only.\n\nEnter these values and restart the plugin:\n\n- **username**: the email address of your VeSync account. A second account that your devices are shared to is safest.\n- **password**: that account's password.\n- **country**: your VeSync account country as a two-letter code, normally `US`.\n- **timezone**: your time zone name, for example `America/New_York`.\n- **ignore_models** (optional): model codes of devices you do not want as nodes, comma separated, for example `AG500-CS`. Nodes left over from an earlier version are removed at the next start.\n\nOn each device node the main status, the one the eisy shows as a dot or on/off state, is **Power**. **Online** is a separate item. The VeSync cloud reports a new power state with a delay, so after a command the node shows the new state at once and then confirms it a little later.\n\n**Humidifier Settings node:** holds the setpoint, mode, Keep Running and Hold choices for the humidifier. See the README.\n\n**Restart Plugin:** the VeSync controller node has a Restart Plugin command that restarts this plugin. Nothing is removed.\n\n**After a node reset:** when an update changes the node layout, the nodes are deleted at the first start and added again at the second start, and a message on this page says so. Nodes MAY have moved out of their folders: please check and refile if needed, and check any programs that use them.\n" + "\n\n## Phone alerts (UD Mobile)\n\nSupports direct UD Mobile alerts, with no program to write: humidifier water low, humidity too high, air cleaner filter life low, poor air quality, and an air cleaner or humidifier going offline. Off until you turn them on.\n\n1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.\n2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.\n3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.\n4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: water, humidity, filter, air quality, connection.\n5. Reload the eisy page, open the VeSync Controller node and press **Send Test Alert**.\n\n## Alexa alerts\n\nSupports Alexa alerts (requires the Alexa Devices plugin): your Echo says the same alerts. Off until you turn them on.\n\n1. Install **Alexa Devices**, version 2.1 or newer, from the eisy plugin store, and sign it in to Amazon. Page: https://github.com/macjeff/alexa-devices-eisy Forum: https://forum.universal-devices.com/topic/47873-alexa-devices-21-speaks-for-other-plugins/\n2. In this plugin's Configuration, add `alexa_alerts` with the value `yes`, and Save.\n3. Choose the Echo: `alexa_device` is its number in the Alexa Devices Target list (empty or 0 = All Devices).\n4. Optional: `alexa_message` for your own wording, with {what} where the alert goes. Start it with `[announce]` for a chime.\n5. Press **Send Test Alert**. The Echo says it within a few seconds.\n\n`alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.")
         self.poly.subscribe(self.poly.START, self.__start, address)
         self.poly.subscribe(self.poly.STOP, self.__stop)
         self.poly.subscribe(self.poly.POLL, self.__poll)
@@ -85,6 +85,10 @@ class Controller(udi_interface.Node):
     # --- developer-authored overrides (edit freely; regeneration preserves them) ---
 
     def start(self, *args, **kwargs):
+        import phone_alerts
+        phone_alerts.watch(self, '_params')
+        import say_alerts
+        say_alerts.watch(self, '_params')
         import json
         import time
         # Programs need standard value ids: rename them before any node exists.
@@ -190,5 +194,11 @@ class Controller(udi_interface.Node):
         LOGGER.warning('Restart Plugin command received, restarting in 2 seconds')
         threading.Timer(2.0, self.poly.restart).start()
 
+    def testalert(self, *args, **kwargs):
+        import phone_alerts
+        phone_alerts.test(self, '_params')
+        import say_alerts
+        say_alerts.test(self, '_params')
+
     # --- command dispatch (profile cmds.accepts; see udi_interface.Node.runCmd) ---
-    commands = {'DISCOVER': discover, 'RESTART': restart}
+    commands = {'DISCOVER': discover, 'RESTART': restart, 'TESTALERT': testalert}

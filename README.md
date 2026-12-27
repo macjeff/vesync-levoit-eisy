@@ -1,5 +1,7 @@
 # VeSync-Levoit for eisy
 
+NEW in 1.1: Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
+
 **Your Levoit air cleaners and humidifiers, run by your eisy.** Set modes and fan or mist levels, and get told when water or filter life runs low.
 - Air cleaners: power, mode, fan level, PM2.5, air quality, filter life
 - Humidifiers: power, mode, mist level, target and current humidity, water low, tank lifted, filter life
@@ -50,6 +52,28 @@ What the Superior 6000S manual says about its modes: **Humidity** holds the targ
 
 **Restart Plugin command:** the VeSync controller node has a Restart Plugin command. Run it from the eisy, UD Mobile or a program and the plugin asks the eisy to restart it about two seconds later. No nodes are removed and nothing is reset; the plugin simply starts again.
 
+## Phone alerts (UD Mobile)
+
+Supports direct UD Mobile alerts, with no program to write: humidifier water low, humidity too high, air cleaner filter life low, poor air quality, and an air cleaner or humidifier going offline. Off until you turn them on.
+
+1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.
+2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.
+3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.
+4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: water, humidity, filter, air quality, connection.
+5. Reload the eisy page, open the VeSync Controller node and press **Send Test Alert**.
+
+## Alexa alerts
+
+Supports Alexa alerts (requires the Alexa Devices plugin): your Echo says the same alerts. Off until you turn them on.
+
+1. Install **Alexa Devices**, version 2.1 or newer, from the eisy plugin store, and sign it in to Amazon. Page: https://github.com/macjeff/alexa-devices-eisy Forum: https://forum.universal-devices.com/topic/47873-alexa-devices-21-speaks-for-other-plugins/
+2. In this plugin's Configuration, add `alexa_alerts` with the value `yes`, and Save.
+3. Choose the Echo: `alexa_device` is its number in the Alexa Devices Target list (empty or 0 = All Devices).
+4. Optional: `alexa_message` for your own wording, with {what} where the alert goes. Start it with `[announce]` for a chime.
+5. Press **Send Test Alert**. The Echo says it within a few seconds.
+
+`alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.
+
 ### Settings (configuration page)
 
 Read first: this uses VeSync's unofficial cloud interface and can stop working at any time. Heating and cooking appliances are read-only.
@@ -69,6 +93,11 @@ On each device node the main status, the one the eisy shows as a dot or on/off s
 **Restart Plugin:** the VeSync controller node has a Restart Plugin command that restarts this plugin. Nothing is removed.
 
 ## Release notes
+
+### 1.1.0 - December 27, 2026
+
+- New: direct UD Mobile alerts and Alexa alerts, off until you turn them on
+- New: Send Test Alert command on the controller node
 
 ### 1.0.0 - December 24, 2026
 - First store release.
