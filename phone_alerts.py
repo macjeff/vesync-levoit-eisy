@@ -81,6 +81,14 @@ def _wording(p, what, usual):
     return message.replace('{what}', str(what))
 
 
+def _delay(p, usual):
+    """alert_delay_minutes replaces the rule's own wait (0 = alert at once)."""
+    try:
+        return max(0.0, float(str(p.get('alert_delay_minutes', '')).strip() or usual))
+    except ValueError:
+        return float(usual)
+
+
 def check(ctl, p, state):
     """One pass over the nodes. Changes state and returns the (group, message) pairs that are due."""
     import phone_rules as alert_rules
@@ -89,7 +97,11 @@ def check(ctl, p, state):
     texts = getattr(alert_rules, 'TEXT', {})     # label: driver whose words are the message
     phrases = getattr(alert_rules, 'PHRASE', {})  # label: words used inside alert_message
     places = getattr(alert_rules, 'WHERE', {})   # label: driver naming the place
+    once = getattr(alert_rules, 'ONCE', ())      # labels sent at most once a day for each node
+    delays = getattr(alert_rules, 'DELAY', {})   # label: minutes the problem must last before it is sent
+    lines = getattr(alert_rules, 'LINE', {})     # label: function(ctl, node) -> [(report key, words)]
     hour = time.localtime().tm_hour
+    today = time.strftime('%Y-%m-%d')
     nodes = list(ctl.poly.nodes())
     skip = {x.strip().rstrip(':').lower() for x in str(p.get('alert_skip', '')).split(',') if x.strip()}
     custom = '{what}' in str(p.get('alert_message', ''))
@@ -129,16 +141,40 @@ def check(ctl, p, state):
                     due.append((group, '%s: %s back to 0' % (node.name, label)))
                 state[key] = v
             elif v in bad:
+                if label in delays:  # a short outage is not worth an alert
+                    since = state.setdefault('since.' + key, time.time())
+                    if time.time() - since < _delay(p, delays[label]) * 60:
+                        continue
                 text = _text(node, texts.get(label))
                 now = '%s|%s' % (v, text) if text else v
-                if now != was:
+                changed = now != was
+                found = lines[label](ctl, node) if label in lines else None
+                extra = ''
+                if found is not None:  # alert again only for reports not told before
+                    lk = key + '.keys'
+                    fresh = [w for k, w in found if k not in state.get(lk, [])] if (lk in state or was is None) else []
+                    state[lk] = [k for k, w in found]
+                    changed = was != v or bool(fresh)
+                    if fresh:
+                        extra = '; '.join(fresh[:3]) + (' (and %d more)' % (len(fresh) - 3) if len(fresh) > 3 else '')
+                        what = '%s (%s)' % (what, extra)
+                if changed and label in once:
+                    changed = state.get('once.' + key) != today
+                    if changed:
+                        state['once.' + key] = today
+                if changed:
                     usual = '%s: %s' % (node.name, text) if text else '%s: %s %s' % (node.name, label, words.get(v, v))
+                    if extra:
+                        usual = '%s: %s' % (usual, extra)
                     due.append((group, _wording(p, what, usual)))
                 state[key] = now
-            elif v in good and was is not None:
-                if label not in quiet and not custom:
-                    due.append((group, '%s: %s OK again (%s)' % (node.name, label, words.get(v, v))))
-                del state[key]
+            elif v in good:
+                state.pop('since.' + key, None)
+                state.pop(key + '.keys', None)
+                if was is not None:
+                    if label not in quiet and not custom:
+                        due.append((group, '%s: %s OK again (%s)' % (node.name, label, words.get(v, v))))
+                    del state[key]
     return due
 
 
@@ -180,6 +216,13 @@ def _run(ctl, attr):
     except Exception:
         state = {}
     time.sleep(WARMUP)
+    try:
+        import phone_rules as _r
+        for _n in (ctl.poly.nodes() if getattr(_r, 'ROUTING_LOG', False) else []):
+            if _n.id == _r.RULES[0][0]:
+                LOGGER.warning('Phone alerts: %s goes to group "%s"', _n.name, _group(getattr(ctl, attr, None) or {}, _n.name) or '(default phones)')
+    except Exception as ex:
+        LOGGER.warning('Phone alert routing note failed: %s', ex)
     while True:
         try:
             p = getattr(ctl, attr, None) or {}

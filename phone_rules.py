@@ -1,6 +1,7 @@
 """Which node values send a phone or Alexa alert."""
 TITLE = 'VeSync-Levoit'
 QUIET = ('filter',)
+DELAY = {'connection': 10}   # minutes a connection must stay lost before the alert (setting alert_delay_minutes)
 # (nodedef, driver, label, bad values or 'count' or 'new', words, good values)
 RULES = [
     ('vshumid', 'GV1', 'water', {1}, {1: 'is low', 0: 'filled'}, (0,)),

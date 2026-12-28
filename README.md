@@ -1,24 +1,6 @@
-# VeSync-Levoit for eisy
+# VeSync-Levoit
 
 NEW in 1.1: Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
-
-**Your Levoit air cleaners and humidifiers, run by your eisy.** Set modes and fan or mist levels, and get told when water or filter life runs low.
-- Air cleaners: power, mode, fan level, PM2.5, air quality, filter life
-- Humidifiers: power, mode, mist level, target and current humidity, water low, tank lifted, filter life
-- Child lock and display control
-- Humidifier Settings keeps your setpoint and mode across restarts, and a program can put them back
-- Hold pauses that for 24 hours when you want it off
-- Some Cosori and hydroponic devices show on/off and online only
-
-**You need:** a VeSync account (a second one with your devices shared to it is best), and internet.
-
-**Please note:** unofficial, and VeSync can change or block it. Tested on Levoit Core 600S class and Superior 6000S; other models may differ. Cooking appliances are never controlled.
-
-![A Levoit air cleaner on the eisy](vesync_air_cleaner.png)
-
-**Price:** 7-day free trial, then $15. In eisy-ui open Plugins, add a Store plugin, and pick **VeSync-Levoit** (author macjeff).
-
-## Details
 
 Shows your VeSync (Levoit / Cosori) devices as eisy nodes and lets programs control the air cleaners and humidifiers.
 
@@ -59,7 +41,7 @@ Supports direct UD Mobile alerts, with no program to write: humidifier water low
 1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.
 2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.
 3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.
-4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: water, humidity, filter, air quality, connection.
+4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: water, humidity, filter, air quality, connection. Connection alerts wait: a device must stay offline for 10 minutes before you hear about it, and you get the online again alert only if the lost alert was sent. Change the wait with `alert_delay_minutes` (a number of minutes, 0 = at once).
 5. Reload the eisy page, open the VeSync Controller node and press **Send Test Alert**.
 
 ## Alexa alerts
@@ -74,7 +56,11 @@ Supports Alexa alerts (requires the Alexa Devices plugin): your Echo or speaker 
 
 `alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.
 
-### Settings (configuration page)
+## Plugin notices
+
+The messages this plugin shows on its own page about a problem (a failed sign-in, a lost connection and the like) can also alert you. Each is a separate setting, off until you add it: add a custom parameter named `Alert on plugin problem to UD Mobile` with the value `yes`, and/or one named `Alert on plugin problem to Alexa` with the value `yes`, then Save. Optional: `notice_group` sends the UD Mobile ones to another group than `alert_group`. Each problem is sent once, when it first appears. Alexa speaks on the Echo or speaker group set in `alexa_device` (empty or 0 is All Devices) and needs the Alexa Devices plugin.
+
+## Settings (configuration page)
 
 Read first: this uses VeSync's unofficial cloud interface and can stop working at any time. Heating and cooking appliances are read-only.
 
@@ -92,18 +78,3 @@ On each device node the main status, the one the eisy shows as a dot or on/off s
 
 **Restart Plugin:** the VeSync controller node has a Restart Plugin command that restarts this plugin. Nothing is removed.
 
-## Plugin notices
-
-The messages this plugin shows on its own page about a problem (a failed sign-in, a lost connection and the like) can also alert you. Each is a separate setting, off until you add it: add a custom parameter named `Alert on plugin problem to UD Mobile` with the value `yes`, and/or one named `Alert on plugin problem to Alexa` with the value `yes`, then Save. Optional: `notice_group` sends the UD Mobile ones to another group than `alert_group`. Each problem is sent once, when it first appears. Alexa speaks on the Echo or speaker group set in `alexa_device` (empty or 0 is All Devices) and needs the Alexa Devices plugin.
-
-## Release notes
-
-### 1.1.0 - December 27, 2026
-
-- New: direct UD Mobile alerts and Alexa alerts, off until you turn them on
-- New: Send Test Alert command on the controller node
-
-### 1.0.0 - December 24, 2026
-- First store release.
-
-FULLY COMPATIBLE WITH NEW EISY PLUGINS.
